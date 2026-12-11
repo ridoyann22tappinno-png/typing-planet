@@ -127,7 +127,14 @@ function nextWord() {
 }
 
 function updateDisplay() {
-  jpEl.innerText = currentWordObj.jp;
+  // 漢字が含まれているときだけフリガナを振る（全部ひらがな/カタカナのときはそのまま表示）
+  const hasKanji = /[\u4e00-\u9faf]/.test(currentWordObj.jp);
+  if (hasKanji && currentWordObj.kana) {
+    jpEl.innerHTML = `<ruby>${currentWordObj.jp}<rt>${currentWordObj.kana}</rt></ruby>`;
+  } else {
+    jpEl.innerText = currentWordObj.jp;
+  }
+
   const displayRoma = activeRomas[0];
   const typedPart = displayRoma.substring(0, typedIndex);
   const untypedPart = displayRoma.substring(typedIndex);
