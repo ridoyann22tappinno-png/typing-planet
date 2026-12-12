@@ -3,11 +3,9 @@
 }
 
 html, body {
-  height: 100%;
-  height: 100dvh;
+  min-height: 100dvh;
   margin: 0;
   padding: 0;
-  overflow: hidden;
 }
 
 body {
@@ -19,19 +17,18 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  padding: 16px;
 }
 
 #game-container {
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 18px 26px;
+  padding: 20px 28px;
   border-radius: 20px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
   width: 100%;
   max-width: 640px;
-  max-height: 100%;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -39,15 +36,42 @@ body {
 }
 
 #game-container h1 {
-  margin: 0 0 6px 0;
+  margin: 0 0 8px 0;
   font-size: 26px;
 }
 
 #highscore-bar {
   font-size: 14px;
   color: #f1c40f;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+#player-level-bar {
+  font-size: 13px;
+  color: #81ecec;
   margin-bottom: 10px;
   font-weight: bold;
+  width: 85%;
+  max-width: 360px;
+}
+
+#player-exp-gauge-container {
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 999px;
+  height: 10px;
+  width: 100%;
+  margin-top: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(129, 236, 236, 0.5);
+}
+
+#player-exp-gauge-bar {
+  background: linear-gradient(90deg, #00cec9, #a29bfe);
+  height: 100%;
+  width: 0%;
+  transition: width 0.35s ease;
+  border-radius: 999px;
 }
 
 #status-bar {
@@ -102,27 +126,34 @@ body {
 }
 
 #japanese-word {
-  font-size: 26px;
+  font-size: 24px;
   font-weight: bold;
-  margin-top: 6px;
-  margin-bottom: 4px;
-  min-height: 46px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  line-height: 1.3;
+  margin-top: 8px;
+  margin-bottom: 6px;
+  min-height: 44px;
+  line-height: 1.35;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
+#japanese-word ruby {
+  ruby-align: center;
+}
+
+#japanese-word rt {
+  font-size: 14px;
+  color: #81ecec;
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+
 #romaji-word {
-  font-size: 20px;
+  font-size: 18px;
   font-family: monospace;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
-  min-height: 28px;
-  line-height: 1.35;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  margin-bottom: 14px;
+  min-height: 32px;
+  line-height: 1.45;
   color: #ecf0f1;
 }
 
@@ -161,12 +192,17 @@ button:hover {
   justify-content: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
-#sub-buttons-container button,
+#sub-buttons-container button {
+  margin-top: 0 !important;
+  padding: 8px 16px !important;
+  font-size: 13px !important;
+}
+
 #reset-btn {
-  margin-top: 12px !important;
+  margin-top: 10px !important;
   padding: 8px 16px !important;
   font-size: 13px !important;
 }
@@ -204,14 +240,12 @@ button:hover {
   background: rgba(255, 215, 0, 0.2);
 }
 
-/* 背景がパカパカ光るアニメーション */
 @keyframes bgFlash {
   0% { background: rgba(231, 76, 60, 0.7); }
   50% { background: rgba(241, 196, 15, 0.7); }
   100% { background: rgba(52, 152, 219, 0.7); }
 }
 
-/* 文字がブルブル・ビカビカ拡大縮小するアニメーション */
 @keyframes textZoom {
   0% { transform: scale(1); }
   100% { transform: scale(1.1); }
@@ -263,7 +297,6 @@ button:hover {
   padding-right: 5px;
 }
 
-/* 称号の個別カード */
 .title-card {
   background: rgba(255, 255, 255, 0.1);
   padding: 10px;
@@ -276,7 +309,6 @@ button:hover {
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-/* 解禁済み（ロック解除）のスタイル */
 .title-card.unlocked {
   background: rgba(46, 204, 113, 0.2);
   border-color: #2ecc71;
@@ -378,4 +410,189 @@ button:hover {
 
 #close-update-modal-btn:hover {
   background: #a93226;
+}
+
+/* --- アカウントバー＆認証モーダル --- */
+#account-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 13px;
+}
+
+#account-status {
+  color: #dfe6e9;
+  font-weight: bold;
+}
+
+#account-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.account-btn {
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+  border-radius: 6px !important;
+  background-color: #2980b9;
+  box-shadow: none;
+}
+
+.account-btn:hover {
+  background-color: #1f6391;
+}
+
+.account-btn.signup {
+  background-color: #27ae60;
+}
+
+.account-btn.signup:hover {
+  background-color: #1e8449;
+}
+
+.account-btn.signout {
+  background-color: #c0392b;
+}
+
+.account-btn.hidden {
+  display: none;
+}
+
+#auth-modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  border-radius: 20px;
+}
+
+#auth-modal.hidden {
+  display: none;
+}
+
+#auth-modal-content {
+  background: #2c3e50;
+  width: 88%;
+  max-width: 380px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 2px solid #3498db;
+}
+
+#auth-modal-content h2 {
+  color: #3498db;
+  margin: 0 0 8px 0;
+  font-size: 19px;
+}
+
+#auth-modal-content input {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #7f8c8d;
+  background: rgba(0, 0, 0, 0.35);
+  color: white;
+  font-size: 14px;
+}
+
+/* --- 通常のウィンドウ（高さが低め）のときの自動コンパクト調整 --- */
+@media (max-height: 780px) {
+  body {
+    padding: 10px;
+  }
+
+  #game-container {
+    padding: 16px 26px;
+    max-width: 680px;
+  }
+
+  #game-container h1 {
+    font-size: 25px;
+    margin-bottom: 6px;
+  }
+
+  #highscore-bar {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  #player-level-bar {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  #player-exp-gauge-container {
+    height: 9px;
+    margin-top: 4px;
+  }
+
+  #status-bar {
+    font-size: 15px;
+    padding: 7px 12px;
+    margin-bottom: 8px;
+  }
+
+  #planet-stage {
+    margin: 6px 0;
+  }
+
+  #planet-icon {
+    font-size: 48px;
+  }
+
+  #planet-name {
+    font-size: 17px;
+    margin-top: 3px;
+  }
+
+  #gauge-container {
+    height: 12px;
+    margin-top: 6px;
+  }
+
+  #japanese-word {
+    font-size: 27px;
+    margin-top: 8px;
+    margin-bottom: 6px;
+    min-height: 44px;
+  }
+
+  #japanese-word rt {
+    font-size: 14px;
+  }
+
+  #romaji-word {
+    font-size: 21px;
+    margin-bottom: 12px;
+    min-height: 30px;
+    line-height: 1.4;
+  }
+
+  button {
+    padding: 9px 28px;
+    font-size: 16px;
+  }
+
+  #reset-btn,
+  #sub-buttons-container {
+    margin-top: 8px !important;
+  }
+
+  #reset-btn,
+  #sub-buttons-container button {
+    padding: 7px 14px !important;
+    font-size: 13px !important;
+  }
 }
